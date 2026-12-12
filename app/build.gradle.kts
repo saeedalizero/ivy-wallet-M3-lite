@@ -195,5 +195,5 @@ dependencies {
     testImplementation(libs.androidx.work.testing)
 
     lintChecks(libs.slack.lint.compose)
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
 }
-coreLibraryDesugaring(libs.desugar.jdk.libs)
