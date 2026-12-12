@@ -196,3 +196,4 @@ dependencies {
 
     lintChecks(libs.slack.lint.compose)
 }
+coreLibraryDesugaring(libs.desugar.jdk.libs)
