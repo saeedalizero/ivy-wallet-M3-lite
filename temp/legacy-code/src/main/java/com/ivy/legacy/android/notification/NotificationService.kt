@@ -1,6 +1,7 @@
 package com.ivy.wallet.android.notification
 
 import android.app.NotificationManager
+import android.os.Build
 import android.content.Context
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
@@ -37,11 +38,11 @@ class NotificationService @Inject constructor(
             val notificationManager =
                 context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
                     ?: return
-            // Register the channel with the system
-            val channel = (notification as IvyNotification).ivyChannel.create(context)
-
-            notificationManager.createNotificationChannel(channel)
-            notificationManager.notify(notificationId, notification.build())
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+    val channel = (notification as IvyNotification).ivyChannel.create(context)
+    notificationManager.createNotificationChannel(channel)
+}
+notificationManager.notify(notificationId, notification.build())
         } catch (e: Exception) {
             e.printStackTrace()
         }
