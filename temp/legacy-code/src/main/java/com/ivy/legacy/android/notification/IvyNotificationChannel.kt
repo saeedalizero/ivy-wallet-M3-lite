@@ -1,6 +1,8 @@
 package com.ivy.wallet.android.notification
 
 import android.annotation.SuppressLint
+import androidx.annotation.RequiresApi
+import android.os.Build
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
@@ -31,6 +33,7 @@ enum class IvyNotificationChannel(
     );
 
     @SuppressLint("WrongConstant")
+    @RequiresApi(Build.VERSION_CODES.O)
     fun create(context: Context): NotificationChannel {
         // Create the NotificationChannel, but only on API 26+ because
         // the NotificationChannel class is new and not in the support library
