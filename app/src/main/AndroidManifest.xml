@@ -95,6 +95,7 @@
         </receiver>
 
         <service
+            android:enabled="@bool/qs_tile_enabled"
             android:name=".PaymentTileService"
             android:exported="true"
             android:icon="@drawable/ic_launcher_foreground"
