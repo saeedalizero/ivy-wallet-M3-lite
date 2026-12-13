@@ -457,10 +457,11 @@ class RootActivity : AppCompatActivity(), RootScreen {
     }
 
     override fun <T> pinWidget(widget: Class<T>) {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        val appWidgetManager =
-            this.getSystemService(AppWidgetManager::class.java)
-        val addTransactionWidget = ComponentName(this, widget)
-        appWidgetManager.requestPinAppWidget(addTransactionWidget, null, null)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val appWidgetManager =
+                this.getSystemService(AppWidgetManager::class.java)
+            val addTransactionWidget = ComponentName(this, widget)
+            appWidgetManager.requestPinAppWidget(addTransactionWidget, null, null)
+        }
     }
 }
