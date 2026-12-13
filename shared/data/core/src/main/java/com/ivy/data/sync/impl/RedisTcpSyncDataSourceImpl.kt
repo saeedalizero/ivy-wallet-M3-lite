@@ -113,7 +113,7 @@ class RedisTcpSyncDataSourceImpl @Inject constructor(
         }
     }
 
-        private fun openTlsSocket(host: String, port: Int): SSLSocket {
+    private fun openTlsSocket(host: String, port: Int): SSLSocket {
         val socket = SSLSocketFactory.getDefault().createSocket() as SSLSocket
 
         try {
