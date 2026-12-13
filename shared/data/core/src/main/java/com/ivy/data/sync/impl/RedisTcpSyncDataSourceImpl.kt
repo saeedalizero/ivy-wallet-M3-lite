@@ -114,15 +114,37 @@ class RedisTcpSyncDataSourceImpl @Inject constructor(
     }
 
     private fun openTlsSocket(host: String, port: Int): SSLSocket {
-        val socket = SSLSocketFactory.getDefault().createSocket() as SSLSocket
-        // A raw SSLSocket only checks the certificate chain. Also check that the certificate is
-        // for this host, or any valid certificate could intercept the password and the backup.
-        socket.sslParameters = socket.sslParameters.apply {
-            endpointIdentificationAlgorithm = "HTTPS"
+    val socket = SSLSocketFactory.getDefault().createSocket() as SSLSocket
+
+    try {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            socket.sslParameters = socket.sslParameters.apply {
+                endpointIdentificationAlgorithm = "HTTPS"
+            }
         }
+
         socket.connect(InetSocketAddress(host, port), CONNECT_TIMEOUT_MS)
         socket.soTimeout = READ_TIMEOUT_MS
         socket.startHandshake()
+
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
+            val verified = HttpsURLConnection
+                .getDefaultHostnameVerifier()
+                .verify(host, socket.session)
+
+            if (!verified) {
+                throw SSLPeerUnverifiedException(
+                    "Server hostname verification failed"
+                )
+            }
+        }
+
+        return socket
+    } catch (e: Exception) {
+        socket.close()
+        throw e
+    }
+}
         return socket
     }
 
