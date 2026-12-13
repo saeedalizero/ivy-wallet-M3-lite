@@ -1,6 +1,7 @@
 package com.ivy.wallet
 
 import android.appwidget.AppWidgetManager
+import android.os.Build
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Intent
@@ -456,7 +457,9 @@ class RootActivity : AppCompatActivity(), RootScreen {
     }
 
     override fun <T> pinWidget(widget: Class<T>) {
-        val appWidgetManager: AppWidgetManager = this.getSystemService(AppWidgetManager::class.java)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        val appWidgetManager =
+            this.getSystemService(AppWidgetManager::class.java)
         val addTransactionWidget = ComponentName(this, widget)
         appWidgetManager.requestPinAppWidget(addTransactionWidget, null, null)
     }
