@@ -1,6 +1,9 @@
 package com.ivy.data.sync.impl
 
 import arrow.core.Either
+import android.os.Build
+import javax.net.ssl.HttpsURLConnection
+import javax.net.ssl.SSLPeerUnverifiedException
 import arrow.core.left
 import arrow.core.raise.catch
 import arrow.core.right
