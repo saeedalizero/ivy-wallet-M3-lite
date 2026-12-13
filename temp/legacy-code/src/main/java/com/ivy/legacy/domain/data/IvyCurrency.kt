@@ -1,6 +1,6 @@
 package com.ivy.wallet.domain.data
 
-import android.icu.util.Currency
+import java.util.Currency
 import androidx.compose.runtime.Immutable
 import com.ivy.legacy.utils.getDefaultFIATCurrency
 
