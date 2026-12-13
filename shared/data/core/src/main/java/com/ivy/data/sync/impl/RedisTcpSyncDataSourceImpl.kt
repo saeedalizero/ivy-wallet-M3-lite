@@ -113,42 +113,41 @@ class RedisTcpSyncDataSourceImpl @Inject constructor(
         }
     }
 
-    private fun openTlsSocket(host: String, port: Int): SSLSocket {
-    val socket = SSLSocketFactory.getDefault().createSocket() as SSLSocket
+        private fun openTlsSocket(host: String, port: Int): SSLSocket {
+        val socket = SSLSocketFactory.getDefault().createSocket() as SSLSocket
 
-    try {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            socket.sslParameters = socket.sslParameters.apply {
-                endpointIdentificationAlgorithm = "HTTPS"
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                socket.sslParameters = socket.sslParameters.apply {
+                    endpointIdentificationAlgorithm = "HTTPS"
+                }
             }
-        }
 
-        socket.connect(InetSocketAddress(host, port), CONNECT_TIMEOUT_MS)
-        socket.soTimeout = READ_TIMEOUT_MS
-        socket.startHandshake()
+            socket.connect(InetSocketAddress(host, port), CONNECT_TIMEOUT_MS)
+            socket.soTimeout = READ_TIMEOUT_MS
+            socket.startHandshake()
 
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
-            val verified = HttpsURLConnection
-                .getDefaultHostnameVerifier()
-                .verify(host, socket.session)
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
+                val verified = HttpsURLConnection
+                    .getDefaultHostnameVerifier()
+                    .verify(host, socket.session)
 
-            if (!verified) {
-                throw SSLPeerUnverifiedException(
-                    "Server hostname verification failed"
-                )
+                if (!verified) {
+                    throw SSLPeerUnverifiedException(
+                        "Server hostname verification failed"
+                    )
+                }
             }
-        }
 
-        return socket
-    } catch (e: Exception) {
-        socket.close()
-        throw e
-    }
-}
-        return socket
+            return socket
+        } catch (e: Exception) {
+            socket.close()
+            throw e
+        }
     }
 
     companion object {
+
         private const val CONNECT_TIMEOUT_MS = 15_000
         private const val READ_TIMEOUT_MS = 20_000
     }
