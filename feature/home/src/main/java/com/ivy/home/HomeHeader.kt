@@ -315,8 +315,11 @@ fun CashFlowInfo(
         modifier = modifier
             .padding(horizontal = IvySpacing.screenGutter)
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
+            .clip(MaterialTheme.shapes.extraLarge)
+.background(
+    MaterialTheme.colorScheme.surfaceContainerHigh,
+    MaterialTheme.shapes.extraLarge
+)
             .padding(20.dp),
     ) {
         Text(
