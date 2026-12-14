@@ -469,7 +469,7 @@ private fun BalanceStat(
 ) {
     Column(
         modifier = modifier
-            .clip(MaterialTheme.shapes.small)
+            .clip(MaterialTheme.shapes.medium)
             .clickable(onClick = onClick)
             .testTag(testTag)
             .padding(vertical = 6.dp, horizontal = 8.dp),
