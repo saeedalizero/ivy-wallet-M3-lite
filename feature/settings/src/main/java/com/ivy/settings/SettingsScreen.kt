@@ -241,7 +241,7 @@ private fun BoxWithConstraintsScope.UI(
             Text(
                 modifier = Modifier.padding(start = 16.dp),
                 text = stringResource(R.string.settings),
-                style = MaterialTheme.typography.headlineMedium,
+                style = MaterialTheme.typography.headlineLarge,
                 color = MaterialTheme.colorScheme.onSurface
             )
 
@@ -768,8 +768,8 @@ private fun AccountCard(
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
+            .clip(MaterialTheme.shapes.extraLarge)
+.background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.extraLarge)
             .clickable {
                 onCardClick()
             }
@@ -894,9 +894,9 @@ private fun SettingsButtonRow(
         modifier = Modifier
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
-            // Flat M3 tonal surface (no legacy gradient sheen / colored shadow).
-            .background(backgroundGradient.startColor, MaterialTheme.shapes.large)
+            .clip(MaterialTheme.shapes.extraLarge)
+// Flat M3 tonal surface (no legacy gradient sheen / colored shadow).
+.background(backgroundGradient.startColor, MaterialTheme.shapes.extraLarge)
             .then(modifier)
             .thenIf(onClick != null) {
                 clickable {
@@ -918,8 +918,8 @@ private fun CurrencyButton(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
-            .clip(MaterialTheme.shapes.large)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
+            .clip(MaterialTheme.shapes.extraLarge)
+.background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.extraLarge)
             .clickable {
                 onClick()
             },
