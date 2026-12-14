@@ -283,7 +283,7 @@ private fun ContributorCard(contributor: Contributor) {
 
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
+        shape = MaterialTheme.shapes.extraLarge,
         onClick = {
             if (contributor.githubProfileUrl.isNotBlank()) {
                 browser.openUri(contributor.githubProfileUrl)
