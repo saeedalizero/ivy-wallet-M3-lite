@@ -27,9 +27,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ivy.ui.R
 
-const val IvyWalletGitHubRepoUrl = "https://github.com/riyadmondol2006/ivy-wallet-M3"
+const val IvyWalletGitHubRepoUrl = "https://github.com/saeedalizero/saz-wallet"
 const val IvyWalletUpstreamRepoUrl = "https://github.com/Ivy-Apps/ivy-wallet"
-private const val ForkRepoLabel = "riyadmondol2006/ivy-wallet-M3"
+private const val ForkRepoLabel = "saeedalizero/saz-wallet"
 
 @Composable
 fun OpenSourceCard(
@@ -38,7 +38,7 @@ fun OpenSourceCard(
     val uriHandler = LocalUriHandler.current
     ElevatedCard(
         modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
+        shape = MaterialTheme.shapes.extraLarge,
         onClick = {
             uriHandler.openUri(IvyWalletGitHubRepoUrl)
         }
@@ -107,7 +107,7 @@ private fun OpenSourceTexts(modifier: Modifier = Modifier) {
 private fun ForkBadge(modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
-        shape = MaterialTheme.shapes.small,
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.secondaryContainer,
     ) {
         Row(
