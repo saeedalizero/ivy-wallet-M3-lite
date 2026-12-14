@@ -5,6 +5,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 
 /**
@@ -20,9 +21,9 @@ fun IvyTopBar(
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     TopAppBar(
-        modifier = modifier,
-        title = { Text(text = title) },
-        navigationIcon = { BackButton(onClick = onBack) },
-        actions = actions,
-    )
+    modifier = modifier,
+    title = { Text(text = title, style = MaterialTheme.typography.titleLarge) },
+    navigationIcon = { BackButton(onClick = onBack) },
+    actions = actions,
+)
 }
