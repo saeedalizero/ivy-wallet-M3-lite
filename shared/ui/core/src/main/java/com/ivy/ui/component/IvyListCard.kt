@@ -24,14 +24,14 @@ fun IvyListCard(
         Card(
             onClick = onClick,
             modifier = modifier,
-            shape = MaterialTheme.shapes.large,
+            shape = MaterialTheme.shapes.extraLarge,
             colors = colors,
             content = content,
         )
     } else {
         Card(
             modifier = modifier,
-            shape = MaterialTheme.shapes.large,
+            shape = MaterialTheme.shapes.extraLarge,
             colors = colors,
             content = content,
         )
