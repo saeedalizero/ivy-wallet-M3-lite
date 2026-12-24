@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.platform.testTag
@@ -319,10 +320,15 @@ fun CashFlowInfo(
             .padding(horizontal = IvySpacing.screenGutter)
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.extraLarge)
-.background(
-    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-    shape = MaterialTheme.shapes.extraLarge
-)
+            .background(
+                brush = Brush.linearGradient(
+                    colors = listOf(
+                        MaterialTheme.colorScheme.surfaceContainerHigh,
+                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.42f),
+                    ),
+                ),
+                shape = MaterialTheme.shapes.extraLarge,
+            )
             .padding(20.dp),
     ) {
         Text(
