@@ -32,7 +32,7 @@ fun IvyScreenTitle(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = text,
-                style = MaterialTheme.typography.headlineMedium,
+                style = MaterialTheme.typography.headlineLarge,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             if (subtitle != null) {

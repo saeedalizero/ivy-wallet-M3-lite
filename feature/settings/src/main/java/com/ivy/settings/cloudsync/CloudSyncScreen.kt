@@ -157,7 +157,7 @@ private fun CloudSyncUi(
             Spacer(Modifier.width(8.dp))
             Text(
                 text = stringResource(R.string.cloud_sync_setup_title),
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.headlineLarge,
                 color = MaterialTheme.colorScheme.onSurface,
             )
         }
@@ -310,6 +310,7 @@ private fun QuickAddCard(state: CloudSyncState, onEvent: (CloudSyncEvent) -> Uni
     }
     Card(
         modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.extraLarge,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.primaryContainer,
         ),
@@ -466,6 +467,7 @@ private val MaskConnectionPassword = VisualTransformation { text ->
 private fun GuideCard(onOpenUpstash: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.extraLarge,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         ),

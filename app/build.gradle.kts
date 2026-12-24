@@ -104,9 +104,10 @@ android {
 
     val javaVersion = libs.versions.jvm.target.get()
     compileOptions {
-        sourceCompatibility = JavaVersion.valueOf("VERSION_$javaVersion")
-        targetCompatibility = JavaVersion.valueOf("VERSION_$javaVersion")
-    }
+    sourceCompatibility = JavaVersion.valueOf("VERSION_$javaVersion")
+    targetCompatibility = JavaVersion.valueOf("VERSION_$javaVersion")
+    isCoreLibraryDesugaringEnabled = true
+}
 
     buildFeatures {
         resValues = true
@@ -194,4 +195,5 @@ dependencies {
     testImplementation(libs.androidx.work.testing)
 
     lintChecks(libs.slack.lint.compose)
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
 }

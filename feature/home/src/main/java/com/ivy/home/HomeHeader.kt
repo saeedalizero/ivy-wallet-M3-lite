@@ -271,6 +271,7 @@ private fun PeriodButton(
     OutlinedButton(
         onClick = onClick,
         modifier = modifier.defaultMinSize(minWidth = 130.dp),
+shape = MaterialTheme.shapes.extraLarge,
         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
     ) {
         Icon(
@@ -315,8 +316,11 @@ fun CashFlowInfo(
         modifier = modifier
             .padding(horizontal = IvySpacing.screenGutter)
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
+            .clip(MaterialTheme.shapes.extraLarge)
+.background(
+    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    shape = MaterialTheme.shapes.extraLarge
+)
             .padding(20.dp),
     ) {
         Text(
@@ -466,7 +470,7 @@ private fun BalanceStat(
 ) {
     Column(
         modifier = modifier
-            .clip(MaterialTheme.shapes.small)
+            .clip(MaterialTheme.shapes.medium)
             .clickable(onClick = onClick)
             .testTag(testTag)
             .padding(vertical = 6.dp, horizontal = 8.dp),

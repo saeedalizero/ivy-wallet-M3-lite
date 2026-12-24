@@ -33,8 +33,9 @@ fun IvyConfirmDialog(
     if (!visible) return
 
     AlertDialog(
-        modifier = modifier,
-        onDismissRequest = onDismiss,
+    modifier = modifier,
+    shape = MaterialTheme.shapes.extraLarge,
+    onDismissRequest = onDismiss,
         icon = icon?.let { { Icon(imageVector = it, contentDescription = null) } },
         title = { Text(text = title) },
         text = { Text(text = text) },

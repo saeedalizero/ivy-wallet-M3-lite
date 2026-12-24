@@ -39,12 +39,13 @@ fun BoxScope.IvyBottomActionBar(
     content: @Composable RowScope.() -> Unit,
 ) {
     Surface(
-        modifier = modifier
-            .align(Alignment.BottomCenter)
-            .fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surface,
-        tonalElevation = BarTonalElevation,
-    ) {
+    modifier = modifier
+        .align(Alignment.BottomCenter)
+        .fillMaxWidth(),
+    shape = MaterialTheme.shapes.extraLarge,
+    color = MaterialTheme.colorScheme.surface,
+    tonalElevation = BarTonalElevation,
+) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()

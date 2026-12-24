@@ -2,7 +2,7 @@ package com.ivy.legacy.utils
 
 import android.app.KeyguardManager
 import android.content.Context
-import android.icu.util.Currency
+import java.util.Currency
 import java.util.Locale
 import java.util.Random
 

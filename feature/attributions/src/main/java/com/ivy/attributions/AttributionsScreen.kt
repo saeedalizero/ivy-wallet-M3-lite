@@ -117,7 +117,7 @@ private fun AttributionCard(attribution: AttributionItem.Attribution) {
     val browser = LocalUriHandler.current
 
     Card(
-        shape = MaterialTheme.shapes.large,
+        shape = MaterialTheme.shapes.extraLarge,
         onClick = {
             browser.openUri(attribution.link)
         }

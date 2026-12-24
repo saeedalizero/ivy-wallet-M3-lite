@@ -99,6 +99,7 @@ fun BoxWithConstraintsScope.BottomBar(
                 MainTab.ACCOUNTS -> showAddAccountModal()
             }
         },
+        shape = MaterialTheme.shapes.extraLarge,
         modifier = Modifier
             .align(Alignment.BottomEnd)
             .navigationBarsPadding()
@@ -134,6 +135,7 @@ fun BoxWithConstraintsScope.BottomBar(
         ModalBottomSheet(
             onDismissRequest = { showAddSheet = false },
             sheetState = sheetState,
+            shape = MaterialTheme.shapes.extraLarge,
         ) {
             Column(modifier = Modifier.padding(bottom = 16.dp)) {
                 Text(
