@@ -557,6 +557,20 @@ fun HomeLazyColumn(
             )
         }
 
+        item {
+            Text(
+                text = stringResource(R.string.transactions).replaceFirstChar { it.uppercase() },
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(
+                    start = IvySpacing.screenGutter,
+                    end = IvySpacing.screenGutter,
+                    top = 8.dp,
+                    bottom = 2.dp,
+                ),
+            )
+        }
+
         transactions(
             baseData = baseData,
             upcoming = upcoming,
