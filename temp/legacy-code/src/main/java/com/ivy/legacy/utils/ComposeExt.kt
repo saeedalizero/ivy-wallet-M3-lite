@@ -1,6 +1,7 @@
 package com.ivy.legacy.utils
 
 import android.annotation.SuppressLint
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.runtime.*
@@ -109,8 +110,8 @@ fun Modifier.drawColoredShadow(
     offsetX: Dp = 0.dp,
     offsetY: Dp = 8.dp
 ) = this.drawBehind {
-    val transparentColor = android.graphics.Color.toArgb(color.copy(alpha = 0.0f).value.toLong())
-    val shadowColor = android.graphics.Color.toArgb(color.copy(alpha = alpha).value.toLong())
+    val transparentColor = color.copy(alpha = 0.0f).toArgb()
+val shadowColor = color.copy(alpha = alpha).toArgb()
     this.drawIntoCanvas {
         val paint = Paint()
         val frameworkPaint = paint.asFrameworkPaint()

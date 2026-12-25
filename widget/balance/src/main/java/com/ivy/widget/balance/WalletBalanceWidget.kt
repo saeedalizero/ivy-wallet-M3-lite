@@ -2,7 +2,7 @@ package com.ivy.widget.balance
 
 import android.appwidget.AppWidgetManager
 import android.content.Context
-import android.icu.text.DecimalFormat
+import java.text.DecimalFormat
 import androidx.annotation.Keep
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember

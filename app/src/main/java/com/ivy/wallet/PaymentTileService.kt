@@ -1,11 +1,13 @@
 package com.ivy.wallet
 
 import android.annotation.SuppressLint
+import androidx.annotation.RequiresApi
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.Build
 import android.service.quicksettings.TileService
 
+@RequiresApi(Build.VERSION_CODES.N)
 class PaymentTileService : TileService() {
     // Called when the user adds your tile.
     override fun onTileAdded() {
